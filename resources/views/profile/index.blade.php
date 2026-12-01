@@ -321,8 +321,11 @@
                             </div>
                         </div>
 
-                        <div class="card-footer bg-light text-end py-3">
-                            <button type="submit" class="btn btn-primary px-4">
+                        <div class="card-footer bg-light d-flex justify-content-end gap-2 py-3">
+                            <a href="{{ route('dashboard') }}" class="btn btn-danger px-4">
+                                <i class="ti ti-x me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success px-4">
                                 <i class="ti ti-device-floppy me-1"></i> Guardar Cambios
                             </button>
                         </div>

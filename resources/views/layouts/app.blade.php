@@ -278,16 +278,6 @@
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse" id="navbar-menu">
-                        <div>
-                            <form action="./" method="get" autocomplete="off" novalidate>
-                                <div class="input-icon">
-                                    <span class="input-icon-addon">
-                                        <i class="ti ti-search"></i>
-                                    </span>
-                                    <input type="text" value="" class="form-control" placeholder="Buscar..." aria-label="Search in website">
-                                </div>
-                            </form>
-                        </div>
                     </div>
                     <div class="navbar-nav flex-row ms-auto">
                         <div class="nav-item dropdown d-none d-md-flex me-3">
