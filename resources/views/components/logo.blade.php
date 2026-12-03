@@ -7,8 +7,8 @@
 
     // Dimensiones condicionadas estrictas para garantizar proporciones perfectas
     $isLogin = ($type === 'login');
-    $maxHeight = $maxHeight ?? ($isLogin ? '110px' : '42px');
-    $maxWidth  = $maxWidth  ?? ($isLogin ? '340px' : '185px');
+    $maxHeight = $maxHeight ?? ($isLogin ? '200px' : '42px');
+    $maxWidth  = $maxWidth  ?? ($isLogin ? '320px' : '185px');
     $iconSize  = $isLogin ? '50px' : '36px';
     $svgSize   = $isLogin ? '34' : '24';
     $fontSize  = $isLogin ? 'fs-1' : 'h2';
@@ -17,11 +17,11 @@
 
 @if($customLogo && \Illuminate\Support\Facades\Storage::disk('public')->exists($customLogo))
     <div class="logo-conditioned-wrapper d-inline-flex align-items-center justify-content-center" 
-         style="max-width: {{ $maxWidth }}; max-height: {{ $maxHeight }}; width: auto; height: auto; overflow: hidden;">
+         style="max-width: {{ $maxWidth }}; max-height: {{ $maxHeight }}; width: {{ $isLogin ? '100%' : 'auto' }}; height: auto; overflow: hidden;">
         <img src="{{ asset('storage/' . $customLogo) }}" 
              alt="{{ $appName }}" 
              class="img-fluid" 
-             style="max-height: {{ $maxHeight }}; max-width: {{ $maxWidth }}; width: auto; height: auto; object-fit: contain; display: block;"
+             style="max-height: {{ $maxHeight }}; max-width: {{ $maxWidth }}; width: {{ $isLogin ? '100%' : 'auto' }}; height: auto; object-fit: contain; display: block;"
              loading="eager">
     </div>
 @else

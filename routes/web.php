@@ -83,4 +83,16 @@ Route::middleware('auth')->group(function () {
             });
         });
     });
+
+    // Módulos de Administración, Control y Venta de Repuestos
+    Route::prefix('autopartes')->name('autopartes.')->group(function () {
+        Route::resource('categorias', App\Http\Controllers\Autopartes\CategoriaController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:ver-categorias');
+        Route::resource('marcas', App\Http\Controllers\Autopartes\MarcaController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:ver-marcas');
+        Route::resource('proveedores', App\Http\Controllers\Autopartes\ProveedorController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:ver-proveedores');
+        Route::resource('clientes', App\Http\Controllers\Autopartes\ClienteController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:ver-clientes');
+        Route::resource('repuestos', App\Http\Controllers\Autopartes\RepuestoController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:ver-repuestos');
+        Route::resource('compras', App\Http\Controllers\Autopartes\CompraController::class)->only(['index', 'store', 'update', 'destroy'])->middleware('can:ver-compras');
+        Route::resource('ventas', App\Http\Controllers\Autopartes\VentaController::class)->only(['index', 'store'])->middleware('can:ver-ventas');
+        Route::get('kardex', [App\Http\Controllers\Autopartes\KardexController::class, 'index'])->name('kardex.index')->middleware('can:ver-kardex');
+    });
 });

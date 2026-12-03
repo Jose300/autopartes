@@ -145,6 +145,17 @@
         }
     </style>
     @stack('css')
+    <style>
+        [x-cloak] { display: none !important; }
+        .btn-danger, .swal2-cancel { background-color: #FF2B00 !important; border-color: #FF2B00 !important; color: #fff !important; }
+        .btn-danger:hover, .swal2-cancel:hover { background-color: #e02600 !important; border-color: #e02600 !important; }
+        .btn-success, .swal2-confirm { background-color: #0CBA00 !important; border-color: #0CBA00 !important; color: #fff !important; }
+        .btn-success:hover, .swal2-confirm:hover { background-color: #0a9c00 !important; border-color: #0a9c00 !important; }
+        .btn-primary-lt[title="Editar"] { background-color: #0BABE3 !important; border-color: #0BABE3 !important; color: #fff !important; }
+        .btn-primary-lt[title="Editar"]:hover { background-color: #0991c0 !important; border-color: #0991c0 !important; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css">
+    <script defer src="{{ asset('vendor/alpine/alpine.min.js') }}"></script>
 </head>
 <body>
     <div class="page">
@@ -178,6 +189,70 @@
                                 <span class="nav-link-title">Mi Perfil</span>
                             </a>
                         </li>
+                        @can('ver-clientes')
+                        <li class="nav-item {{ request()->is('autopartes/clientes*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.clientes.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-users text-indigo"></i></span>
+                                <span class="nav-link-title">Clientes</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-proveedores')
+                        <li class="nav-item {{ request()->is('autopartes/proveedores*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.proveedores.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-building-warehouse text-purple"></i></span>
+                                <span class="nav-link-title">Proveedores</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-categorias')
+                        <li class="nav-item {{ request()->is('autopartes/categorias*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.categorias.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-category text-cyan"></i></span>
+                                <span class="nav-link-title">Categorías</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-marcas')
+                        <li class="nav-item {{ request()->is('autopartes/marcas*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.marcas.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-tag text-pink"></i></span>
+                                <span class="nav-link-title">Marcas</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-repuestos')
+                        <li class="nav-item {{ request()->is('autopartes/repuestos*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.repuestos.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-package text-primary"></i></span>
+                                <span class="nav-link-title">Inventario de Repuestos</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-kardex')
+                        <li class="nav-item {{ request()->is('autopartes/kardex*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.kardex.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-arrows-exchange text-warning"></i></span>
+                                <span class="nav-link-title">Kardex de Inventario</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-ventas')
+                        <li class="nav-item {{ request()->is('autopartes/ventas*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.ventas.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-shopping-cart text-success"></i></span>
+                                <span class="nav-link-title">Ventas / Facturación</span>
+                            </a>
+                        </li>
+                        @endcan
+                        @can('ver-compras')
+                        <li class="nav-item {{ request()->is('autopartes/compras*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('autopartes.compras.index') }}">
+                                <span class="nav-link-icon"><i class="ti ti-truck-delivery text-info"></i></span>
+                                <span class="nav-link-title">Compras / Entradas</span>
+                            </a>
+                        </li>
+                        @endcan
                         @canany(['ver-usuarios', 'ver-roles', 'ver-permisos', 'ver-identidad', 'ver-auditoria', 'ver-logs', 'ver-sistema', 'ver-conexiones'])
                         <li class="nav-item dropdown {{ request()->is('configuracion*') ? 'active' : '' }}">
                             <a class="nav-link dropdown-toggle" href="#navbar-config" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
@@ -412,6 +487,62 @@
                 confirmButtonColor: '#206bc4'
             });
         @endif
+        function initAjaxTables() {
+            document.querySelectorAll('[data-ajax-table]').forEach(container => {
+                container.querySelectorAll('.pagination a').forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        cargarTablaDinamica(this.href, container);
+                    });
+                });
+            });
+            document.querySelectorAll('form[data-ajax-filter]').forEach(form => {
+                if (form.dataset.ajaxBound) return;
+                form.dataset.ajaxBound = '1';
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const params = new URLSearchParams(new FormData(form)).toString();
+                    const url = (form.action || window.location.pathname) + '?' + params;
+                    const container = document.querySelector('[data-ajax-table]');
+                    if (container) cargarTablaDinamica(url, container);
+                });
+            });
+        }
+        async function cargarTablaDinamica(url, container) {
+            container.style.opacity = '0.55';
+            try {
+                const res = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                const html = await res.text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const next = doc.querySelector('[data-ajax-table]');
+                if (next) {
+                    container.innerHTML = next.innerHTML;
+                    window.history.pushState({}, '', url);
+                    initAjaxTables();
+                }
+            } finally {
+                container.style.opacity = '1';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', initAjaxTables);
     </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('table.datatable').forEach(function (tbl) {
+                new DataTable(tbl, {
+                    pageLength: 10,
+                    searching: false,
+                    order: [],
+                    language: {
+                        url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/es-ES.json'
+                    }
+                });
+            });
+        });
+    </script>
+    @stack('scripts')
 </body>
 </html>

@@ -293,6 +293,28 @@
                                         </span>
                                     </div>
                                 </div>
+                                <div class="mt-3 p-3 bg-light rounded border">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label for="logo_login_size" class="form-label mb-0 fw-bold small">
+                                            <i class="ti ti-arrows-maximize me-1 text-primary"></i> Tamaño en el Login (Altura máx.)
+                                        </label>
+                                        <span class="badge bg-primary-lt text-primary font-monospace" id="logo_login_size_badge">{{ $logoLoginSize ?? 220 }} px</span>
+                                    </div>
+                                    <input type="range"
+                                           class="form-range"
+                                           id="logo_login_size"
+                                           name="logo_login_size"
+                                           min="80"
+                                           max="320"
+                                           step="10"
+                                           value="{{ old('logo_login_size', $logoLoginSize ?? 220) }}"
+                                           oninput="document.getElementById('logo_login_size_badge').textContent = this.value + ' px'; var p = document.getElementById('img-preview-login'); if (p) { p.style.maxHeight = Math.min(this.value, 180) + 'px'; }">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.7rem;">
+                                        <span>80 px (Pequeño)</span>
+                                        <span>200 px (Estándar)</span>
+                                        <span>320 px (Grande)</span>
+                                    </div>
+                                </div>
                                 @endcan
                             </div>
 
@@ -404,6 +426,28 @@
                                         <span class="badge bg-indigo-lt text-indigo font-monospace" style="font-size: 0.70rem;">
                                             <i class="ti ti-check me-1"></i> Óptimo: 280 × 65 px
                                         </span>
+                                    </div>
+                                </div>
+                                <div class="mt-3 p-3 bg-light rounded border">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label for="logo_login_size" class="form-label mb-0 fw-bold small">
+                                            <i class="ti ti-arrows-maximize me-1 text-primary"></i> Tamaño en el Login (Altura máx.)
+                                        </label>
+                                        <span class="badge bg-primary-lt text-primary font-monospace" id="logo_login_size_badge">{{ $logoLoginSize ?? 220 }} px</span>
+                                    </div>
+                                    <input type="range"
+                                           class="form-range"
+                                           id="logo_login_size"
+                                           name="logo_login_size"
+                                           min="80"
+                                           max="320"
+                                           step="10"
+                                           value="{{ old('logo_login_size', $logoLoginSize ?? 220) }}"
+                                           oninput="document.getElementById('logo_login_size_badge').textContent = this.value + ' px'; var p = document.getElementById('img-preview-login'); if (p) { p.style.maxHeight = Math.min(this.value, 180) + 'px'; }">
+                                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.7rem;">
+                                        <span>80 px (Pequeño)</span>
+                                        <span>200 px (Estándar)</span>
+                                        <span>320 px (Grande)</span>
                                     </div>
                                 </div>
                                 @endcan

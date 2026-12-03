@@ -17,12 +17,14 @@ class SystemIdentityController extends Controller
         $appName = setting('app_name', config('app.name', 'Sistema Base'));
         $logoNavbar = setting('logo_navbar');
         $logoLogin = setting('logo_login');
+        $logoLoginSize = (int) setting('logo_login_size', 220);
         $favicon = setting('favicon');
 
         return view('config.identidad.index', compact(
             'appName',
             'logoNavbar',
             'logoLogin',
+            'logoLoginSize',
             'favicon'
         ));
     }
@@ -36,6 +38,7 @@ class SystemIdentityController extends Controller
             'app_name' => ['required', 'string', 'max:60'],
             'logo_navbar' => ['nullable', 'file', 'mimes:png,jpg,jpeg,svg,webp', 'max:2048'],
             'logo_login' => ['nullable', 'file', 'mimes:png,jpg,jpeg,svg,webp', 'max:2048'],
+            'logo_login_size' => ['nullable', 'integer', 'min:80', 'max:320'],
             'favicon' => ['nullable', 'file', 'mimes:ico,png,svg', 'max:1024'],
         ], [
             'app_name.required' => 'El nombre del sistema es obligatorio.',
@@ -85,8 +88,11 @@ class SystemIdentityController extends Controller
             }
         }
 
-        // 1. Guardar Nombre del Sistema
+        // 1. Guardar Nombre del Sistema y Tamaño del Logo Login
         Setting::set('app_name', trim($request->app_name), 'identity');
+        if ($request->filled('logo_login_size')) {
+            Setting::set('logo_login_size', (int) $request->logo_login_size, 'identity');
+        }
 
         // 2. Procesar y Redimensionar Logotipo de Barra Lateral (Navbar: Máx. óptimo 370 × 84 px @2x)
         if ($request->boolean('remove_logo_navbar')) {
@@ -97,12 +103,12 @@ class SystemIdentityController extends Controller
             Setting::set('logo_navbar', $path, 'identity');
         }
 
-        // 3. Procesar y Redimensionar Logotipo de Inicio de Sesión (Login: Máx. óptimo 560 × 130 px @2x)
+        // 3. Procesar y Redimensionar Logotipo de Inicio de Sesión (Login: Máx. óptimo 640 × 360 px @2x)
         if ($request->boolean('remove_logo_login')) {
             $this->deleteStoredFile('logo_login');
         } elseif ($request->hasFile('logo_login')) {
             $this->deleteStoredFile('logo_login');
-            $path = $this->storeAndOptimizeImage($request->file('logo_login'), 560, 130);
+            $path = $this->storeAndOptimizeImage($request->file('logo_login'), 640, 360);
             Setting::set('logo_login', $path, 'identity');
         }
 

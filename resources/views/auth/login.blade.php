@@ -6,7 +6,7 @@
 <div class="card card-md border-0 shadow-sm">
     <div class="card-body">
         <div class="text-center mb-4">
-            <a href="." class="navbar-brand navbar-brand-autodark d-inline-block">
+            <a href="." class="navbar-brand navbar-brand-autodark d-block w-100">
                 @include('components.logo', ['type' => 'login'])
             </a>
         </div>
